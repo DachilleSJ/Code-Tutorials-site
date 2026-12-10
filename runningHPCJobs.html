@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Thomas Lab Coding Tutorials</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+:root {
+--bg: #fbf6ea;
+--ink: #1f1b14;
+--muted: #6b6355;
+--line: #d8ccb0;
+--accent: #d9480f;
+--accent-soft: #ffe6d2;
+--link: #b83c0a;
+--mark: #ffd43b;
+--inline-bg: #efe2c0;
+--code-bg: #1f1b14;
+--code-ink: #f6efdf;
+--code-border: #1f1b14;
+--shadow: #1f1b14;
+color-scheme: light;
+}
+html[data-theme="dark"] {
+--bg: #181510;
+--ink: #f2ead8;
+--muted: #a89f8c;
+--line: #3a3426;
+--accent: #ff9248;
+--accent-soft: #3a2a1b;
+--link: #ffb27a;
+--mark: #7a5c00;
+--inline-bg: #2d2819;
+--code-bg: #0f0d0a;
+--code-ink: #f2ead8;
+--code-border: #f2ead8;
+--shadow: #ff9248;
+color-scheme: dark;
+}
+html { background: var(--bg); scroll-padding-top: 4.5rem; }
+body {
+background: var(--bg);
+color: var(--ink);
+font-family: Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+font-size: 1.1rem;
+line-height: 1.7;
+max-width: 44rem;
+margin: 0 auto;
+padding: 6rem 1.25rem 5rem;
+}
+::selection { background: #ffd43b; color: #1f1b14; }
+
+h1, h2, h3 {
+font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+line-height: 1.25;
+font-weight: 700;
+}
+h1 {
+
+display: inline;
+font-size: 2rem;
+line-height: 1.6;
+padding: 0 0.25rem;
+background-image: linear-gradient(transparent 62%, var(--mark) 62%);
+-webkit-box-decoration-break: clone;
+box-decoration-break: clone;
+}
+h1 + * { margin-top: 1.6rem; }
+h2 {
+font-size: 1.5rem;
+margin: 3rem 0 1rem;
+padding-bottom: 0.4rem;
+border-bottom: 2px dashed var(--line);
+}
+h2::before { content: "$ "; color: var(--accent); }
+h3 { font-size: 1.15rem; margin: 2.2rem 0 0.6rem; }
+h3::before { content: "> "; color: var(--accent); }
+a { color: var(--link); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--mark); color: #1f1b14; text-decoration-color: transparent; }
+li::marker { color: var(--accent); }
+strong { font-weight: 700; }
+hr { border: 0; border-top: 2px dashed var(--line); margin: 2.5rem 0; }
+
+code, pre {
+font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+code, pre {
+
+font-variant-ligatures: none;
+font-feature-settings: "liga" 0, "calt" 0;
+}
+code {
+background: var(--inline-bg);
+border-radius: 4px;
+padding: 0.1em 0.35em;
+font-size: 0.88em;
+white-space: nowrap; 
+}
+pre {
+position: relative;
+background: var(--code-bg);
+color: var(--code-ink);
+border: 2px solid var(--code-border);
+border-radius: 8px;
+box-shadow: 5px 5px 0 var(--accent);
+
+padding: 1.8rem 1.2rem 1rem;
+margin: 0;
+overflow-x: auto;
+line-height: 1.5;
+font-size: 0.92rem;
+}
+
+.code-block { position: relative; margin: 1.2rem 6px 1.8rem 0; }
+
+.code-block[data-lang]::before {
+content: attr(data-lang);
+position: absolute;
+top: 0.55rem;
+left: 1.2rem;
+z-index: 1;
+color: var(--code-ink);
+opacity: 0.6;
+font: 700 0.62rem/1.1rem ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+pointer-events: none;
+}
+.copy-btn {
+position: absolute;
+top: 0.5rem;
+right: 0.6rem;
+z-index: 1;
+padding: 0 0.55rem;
+background: var(--code-ink);
+color: var(--code-bg);
+border: 0;
+border-radius: 4px;
+font: 700 0.62rem/1.15rem ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+letter-spacing: 0.04em;
+cursor: pointer;
+opacity: 0;
+transition: opacity 0.12s ease;
+}
+
+.code-block:hover .copy-btn, .copy-btn:focus-visible, .copy-btn.is-done { opacity: 1; }
+.copy-btn:hover, .copy-btn:focus-visible { background: var(--accent); color: #1f1b14; }
+.copy-btn.is-done { background: var(--mark); color: #1f1b14; }
+@media (hover: none) { .copy-btn { opacity: 0.85; } }
+pre code { background: none; padding: 0; font-size: inherit; color: inherit; white-space: pre; }
+
+img {
+display: block;
+max-width: calc(100% - 6px);
+height: auto;
+margin: 1.2rem 0;
+border: 2px solid var(--code-border);
+border-radius: 6px;
+box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.try-it {
+display: inline-block;
+margin: 1.4rem 0 0.2rem;
+padding: 0.05rem 0.8rem;
+background: #ffd43b;
+color: #1f1b14;
+border: 2px solid #1f1b14;
+border-radius: 4px;
+box-shadow: 3px 3px 0 var(--shadow);
+transform: rotate(-1.5deg);
+}
+.try-it p { margin: 0; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85rem; }
+.try-it + .code-block { margin-top: 0.7rem; }
+.caution {
+margin: 1.5rem 6px 1.5rem 0;
+padding: 0.2rem 1.1rem;
+background: var(--accent-soft);
+border: 2px solid var(--accent);
+border-radius: 6px;
+box-shadow: 4px 4px 0 var(--accent);
+}
+
+.site-bar {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+height: 3.4rem;
+z-index: 30;
+display: flex;
+align-items: center;
+gap: 0.8rem;
+padding: 0 0.9rem;
+background: var(--bg);
+border-bottom: 2px solid var(--ink);
+}
+.menu-btn {
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+gap: 0.25rem;
+width: 2.3rem;
+height: 2.3rem;
+padding: 0;
+background: var(--bg);
+border: 2px solid var(--ink);
+border-radius: 6px;
+box-shadow: 2px 2px 0 var(--accent);
+cursor: pointer;
+}
+.menu-btn span { display: block; width: 1.1rem; height: 2px; background: var(--ink); border-radius: 2px; }
+.menu-btn:hover { background: var(--accent-soft); }
+.site-title {
+font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+font-weight: 700;
+color: var(--ink);
+text-decoration: none;
+}
+.site-title::before { content: "$ "; color: var(--accent); }
+.site-title:hover { background: none; color: var(--accent); }
+.site-menu {
+position: fixed;
+top: 3.4rem;
+left: 0;
+bottom: 0;
+width: min(21rem, 86vw);
+z-index: 25;
+overflow-y: auto;
+padding: 1rem 1rem 3rem;
+background: var(--bg);
+border-right: 2px solid var(--ink);
+transform: translateX(-105%);
+visibility: hidden;
+transition: transform 0.18s ease, visibility 0s 0.18s;
+}
+.site-menu.is-open { transform: none; visibility: visible; transition: transform 0.18s ease; }
+#menu-backdrop {
+position: fixed;
+top: 3.4rem;
+right: 0;
+bottom: 0;
+left: 0;
+z-index: 20;
+background: rgba(0, 0, 0, 0.35);
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.18s ease;
+}
+#menu-backdrop.is-open { opacity: 1; pointer-events: auto; }
+.menu-label {
+margin: 0.4rem 0 0.4rem 0.5rem;
+font: 700 0.7rem ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: var(--muted);
+}
+.site-menu ul { list-style: none; margin: 0 0 1.4rem; padding: 0; }
+.site-menu li a {
+display: block;
+padding: 0.3rem 0.6rem;
+border-radius: 4px;
+font-size: 0.95rem;
+line-height: 1.35;
+color: var(--ink);
+text-decoration: none;
+}
+.site-menu li a:hover { background: var(--mark); color: #1f1b14; }
+.site-menu li a[aria-current="page"] {
+font-weight: 700;
+background: var(--accent-soft);
+box-shadow: inset 3px 0 0 var(--accent);
+}
+.site-menu li.lvl3 a { padding-left: 1.5rem; font-size: 0.88rem; color: var(--muted); }
+.site-menu li.lvl3 a:hover { color: #1f1b14; }
+@media (max-width: 24rem) {
+.site-title { display: none; } 
+}
+@media (prefers-reduced-motion: reduce) {
+.site-menu, #menu-backdrop { transition: none; }
+}
+@media print {
+.site-bar, .site-menu, #menu-backdrop, .copy-btn { display: none; }
+body { padding-top: 1rem; }
+}
+.theme-toggle {
+margin-left: auto;
+display: flex;
+align-items: center;
+gap: 0.45rem;
+padding: 0.25rem 0.8rem;
+background: var(--bg);
+color: var(--ink);
+border: 2px solid var(--ink);
+border-radius: 999px;
+box-shadow: 2px 2px 0 var(--ink);
+font: 0.8rem ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+cursor: pointer;
+user-select: none;
+}
+.theme-toggle input { accent-color: var(--accent); margin: 0; cursor: pointer; }
+@media (max-width: 40rem) {
+body { font-size: 1.02rem; padding-top: 5rem; }
+h1 { font-size: 1.6rem; }
+
+code { white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { white-space: pre; overflow-wrap: normal; }
+}
+</style>
+  <script>
+    // Runs before the page paints: use the saved choice, else the system setting.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("tutorials-theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+<header class="site-bar">
+  <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="site-title" href="index.html">Tutorials</a>
+  <label class="theme-toggle" title="Switch between light and dark">
+    <input type="checkbox" id="theme-toggle-box">
+    <span>Dark mode</span>
+  </label>
+</header>
+<nav id="site-menu" class="site-menu" aria-label="Site menu">
+  <p class="menu-label">Pages</p>
+  <ul class="menu-pages">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="CommandLineBasics.html">The Basics of the Command Line Interface (CLI)</a></li>
+    <li><a href="Zork.html">Zork</a></li>
+    <li><a href="runningHPCJobs.html">Using the FH HPC</a></li>
+  </ul>
+  <p class="menu-label" id="outline-label" hidden>On this page</p>
+  <ul id="page-outline"></ul>
+</nav>
+<div id="menu-backdrop"></div>
+<h1 id="using-the-fh-hpc">Using the FH HPC</h1>
+<p>The FH has its own HPC which we can run jobs on, just like at St.
+Jude.</p>
+<p>It has its own set of commands. At St. Jude we would use bsub, but
+here we use SBATCH for jobs as it is <strong>Slurm</strong> based.</p>
+<h2 id="using-slurm">Using Slurm</h2>
+<h3 id="connect-to-the-hpc">Connect to the HPC</h3>
+<p>Connect to the HPC by opening a terminal instance (on Mac) and
+typing</p>
+<div class="code-block">
+<pre><code>ssh rhino02</code></pre>
+<button type="button" class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+</div>
+<p>or on PC, navigate to <a href="https://openondemand.fredhutch.org/pun/sys/shell/ssh/rhino.fhcrc.org">https://openondemand.fredhutch.org/pun/sys/shell/ssh/rhino.fhcrc.org</a>.</p>
+<p>You will then be prompted to type in your password to enter the
+HPC.</p>
+<p>Note: rhino above has a number after it, to keep your same tmux
+session (below) use the same number when using &quot;sshing&quot; into rhino.</p>
+<h3 id="use-tmux-to-create-sessions">Use tmux to create sessions</h3>
+<p>To manage different tasks, you can use a command called
+<code>tmux</code>. This command allows you to swap between different
+sessions which can run different tasks. If you are running some code and
+have to go off and do something, your tmux session can be running in the
+background without you losing it if you are logged out of the HPC.</p>
+<p>You can swap between sessions using <code>ctrl + B, then W</code> in
+sequence. Type <code>logout</code> to end a tmux session.</p>
+<p>There is a tmux cheatsheet <a href="https://tmuxcheatsheet.com/#google_vignette">here</a>.</p>
+<h3 id="setup-your-condamamba-environments">Setup your conda/mamba
+environments</h3>
+<p>See my previous tutorial. you dont really need a special env for
+this, but you should make one.</p>
+<h3 id="grab-a-node">Grab a node</h3>
+<p>On St. Jude, you used to have to run <code>hpcf_interactive</code> or
+a bsub job specifying memory. Here it is arguably easier. Just type:</p>
+<div class="code-block">
+<pre><code>grabnode</code></pre>
+<button type="button" class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+</div>
+<p>and you will be prompted with questions to answer, like how much
+memory, how many cores, and how much time would you like the session to
+run for?</p>
+<p>Note: You <strong>can</strong> exceed the memory allotted to you, as
+you are sharing the resources. Be a good data steward and don&#39;t load
+things into memory that are larger than the memory you allocated.</p>
+<p>You can view the queue with</p>
+<div class="code-block">
+<pre><code>hitparade</code></pre>
+<button type="button" class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+</div>
+<p>or the top using</p>
+<div class="code-block">
+<pre><code>hitparade | head -n 5</code></pre>
+<button type="button" class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+</div>
+<p>or even our usage with</p>
+<div class="code-block">
+<pre><code>hitparade | grep thomas_p</code></pre>
+<button type="button" class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+</div>
+<p>You can also check usage with</p>
+<div class="code-block">
+<pre><code>htop</code></pre>
+<button type="button" class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+</div>
+<p>and exit the view with &quot;q&quot;</p>
+<h3 id="running-srun-jobs">Running srun jobs</h3>
+<p>This is similar to how we run bsub jobs, but on an individual basis.
+this is one sigular job that you are kicking off right there.</p>
+<ul>
+<li>more notes needed for proper notation now. check Koshlan repo.</li>
+</ul>
+<h3 id="running-sbatch-jobs">Running SBATCH jobs</h3>
+<p>Sbatch jobs are what we will use for most big job submissions and is
+very similar to how the HPC at st jude worked with bjobs.</p>
+<p>Here is a vignette:</p>
+<p>You can find all the files at
+<code>/fh/fast/thomas_p/grp/dachille/slurm_fun</code> as well as in <a href="https://github.com/DachilleSJ/FH-HPC">this github repo</a>.</p>
+<p>I made a list of &quot;friends&quot; in a text file called
+<code>friends.txt</code>, some code to say hi to a friend in
+<code>hellofriends.py</code>. I also made a script to make lots of jobs,
+just to test the sbatch system in <code>makejobs.py</code>, this is a
+template to set up a job kickoff, may need some edits if you want to use
+it for other things. lastly there is <code>runjobs.sh</code> which is
+the actual file that is run.</p>
+<p>To run the job, which basically says &quot;Hello <friend>&quot; in the
+&lt;friend_name&gt;.out log file and in a separate &lt;friend_name&gt;
+to all of my &quot;friends&quot;, type:</p>
+<div class="code-block">
+<pre><code>sbatch runjobs.sh</code></pre>
+<button type="button" class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+</div>
+<p>while in this directory
+<code>/fh/fast/thomas_p/grp/dachille/slurm_fun</code></p>
+<h3 id="try-for-yourself">Try for yourself</h3>
+<p>If you want to copy this and test out some slurm job submission
+stuff, here is the code for all the files mentioned here:</p>
+<p>They can also be found in this repo!</p>
+<p>friends.txt</p>
+<div class="code-block">
+<pre><code>Randy
+Stan
+Kyle
+Kenny
+Cartman
+Wendy
+Bebe
+Butters
+Craig
+Tweek
+Jimmy
+Timmy
+Heidi
+Clyde
+Sharon
+Gerald
+Sheila
+Ike
+Towelie</code></pre>
+<button type="button" class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+</div>
+<p>hellofriends.py</p>
+<div class="code-block">
+<pre><code>import sys
+import os
+
+if len(sys.argv) &lt; 2:
+    print(&quot;Name not long enough&quot;)
+    sys.exit(1)
+
+name = sys.argv[1]
+
+print(f&quot;Runtime Hello {name}&quot;)
+
+outdir = &quot;/fh/fast/thomas_p/grp/dachille/slurm_fun&quot;
+os.makedirs(outdir, exist_ok=True)
+
+filepath = os.path.join(outdir, name)
+
+try:
+    with open(filepath, &#39;w&#39;) as f:
+        f.write(f&quot;File Hello {name}&quot;)
+except IOError as e:
+    print(f&quot;An error occured: {e}:&quot;)</code></pre>
+<button type="button" class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+</div>
+<p>makejobs.py</p>
+<div class="code-block">
+<pre><code>import os
+from pathlib import Path
+
+FRIENDS_FILE = &quot;friends.txt&quot;
+SBATCH_DIR = Path(&quot;sbatches&quot;)
+LOG_DIR = Path(&quot;logs&quot;)
+PYTHON_SCRIPT = Path(&quot;hellofriends.py&quot;)
+
+SBATCH_DIR.mkdir(exist_ok=True)
+LOG_DIR.mkdir(exist_ok=True)
+
+with open(FRIENDS_FILE) as f:
+    names = [line.strip() for line in f if line.strip()]
+
+for name in names:
+    sbatch_path = SBATCH_DIR / f&quot;{name}.sbatch&quot;
+    with open(sbatch_path, &quot;w&quot;) as f:
+        f.write(f&quot;&quot;&quot;#!/bin/bash
+#SBATCH --job-name={name}
+#SBATCH --partition=short
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=1G
+#SBATCH --time=00:01:00
+#SBATCH --output={LOG_DIR}/{name}.out
+#SBATCH --error={LOG_DIR}/{name}.err
+
+source ~/.bashrc
+micromamba activate tcrdist311
+
+python {PYTHON_SCRIPT} {name}
+&quot;&quot;&quot;)
+    print(f&quot;Generated {sbatch_path}&quot;)</code></pre>
+<button type="button" class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+</div>
+<p>runjobs.sh</p>
+<div class="code-block">
+<pre><code>#!/bin/bash
+#SBATCH --job-name=launch_friends
+#SBATCH --partition=short
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=1G
+#SBATCH --time=00:05:00
+#SBATCH --output=logs/launch_%j.out
+#SBATCH --error=logs/launch_%j.err
+
+source ~/.bashrc
+micromamba activate tcrdist311
+
+python makejobs.py
+
+for f in sbatches/*.sbatch; do
+    sbatch &quot;$f&quot;
+done</code></pre>
+<button type="button" class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+</div>
+<script>
+  // Included at the END of the page, so every heading already exists when this runs.
+  (function () {
+    var doc = document;
+    var btn = doc.getElementById("menu-btn");
+    var menu = doc.getElementById("site-menu");
+    var back = doc.getElementById("menu-backdrop");
+
+    function setOpen(open) {
+      menu.classList.toggle("is-open", open);
+      back.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    btn.addEventListener("click", function () { setOpen(!menu.classList.contains("is-open")); });
+    back.addEventListener("click", function () { setOpen(false); });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+
+    // Mark the page we are on.
+    var here = location.pathname.split("/").pop() || "index.html";
+    menu.querySelectorAll(".menu-pages a").forEach(function (a) {
+      if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
+    });
+
+    // "On this page": built from the h2/h3 headings in the document.
+    var list = doc.getElementById("page-outline");
+    var count = 0;
+    doc.querySelectorAll("h2[id], h3[id]").forEach(function (h) {
+      if (h.id === "table-of-contents") return;
+      var li = doc.createElement("li");
+      li.className = h.tagName === "H3" ? "lvl3" : "lvl2";
+      var a = doc.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent;
+      li.appendChild(a);
+      list.appendChild(li);
+      count++;
+    });
+    doc.getElementById("outline-label").hidden = count === 0;
+
+    // Light/dark tickbox. The saved choice is applied before paint by theme-head.html.
+    var box = doc.getElementById("theme-toggle-box");
+    box.checked = doc.documentElement.getAttribute("data-theme") === "dark";
+    box.addEventListener("change", function () {
+      var t = box.checked ? "dark" : "light";
+      doc.documentElement.setAttribute("data-theme", t);
+      try { localStorage.setItem("tutorials-theme", t); } catch (e) {}
+    });
+  })();
+</script>
+<script>
+  // "Copy" buttons on code blocks. Included at the end of the page.
+  (function () {
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest(".copy-btn");
+      if (!btn) return;
+      var code = btn.parentNode.querySelector("pre");
+      if (!code) return;
+      // Drop trailing newlines so pasting into a terminal doesn't run the command right away.
+      var text = code.textContent.replace(/\n+$/, "");
+      copyText(text).then(function (ok) {
+        btn.textContent = ok ? "Copied!" : "Press Cmd/Ctrl+C";
+        btn.classList.toggle("is-done", ok);
+        setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("is-done"); }, 1600);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
